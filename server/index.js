@@ -21,4 +21,13 @@ app.get('/api/circuits', async (req, res) => {
   }
 });
 
+app.get('/api/pois', async (req, res) => {
+  try {
+    const { rows } = await pool.query('SELECT * FROM pois');
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.listen(process.env.PORT || 5000, () => console.log('Server pornit pe :5000'));
